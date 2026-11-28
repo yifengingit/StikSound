@@ -1,0 +1,47 @@
+name: Deploy site to Cloudflare Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "apps/site/**"
+      - "packages/core/**"
+      - "packages/media-web/**"
+      - "packages/ui/**"
+      - "package-lock.json"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and check site
+        run: npm run build -w @stiksound/site
+
+      - name: Refuse to deploy pages that link to unbuilt pages
+        run: node apps/site/scripts/check-site.mjs --strict
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/site/dist --project-name=stiksound --branch=main

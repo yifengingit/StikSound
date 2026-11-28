@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL, url } from "../data/pages";
+---
+<Base id="about">
+  <div class="prose">
+    <h1>Acerca de StikSound</h1>
+    <p>
+      StikSound es una herramienta gratuita para ponerle sonido a tus stickers. Este sitio se basa en el proyecto
+      de código abierto <a href="https://github.com/SilverFeit/StikSound" rel="noopener">StikSound</a>, creado por
+      SilverFeit, que también existe como app de escritorio para Windows y macOS, extensión de Chrome y
+      herramienta de línea de comandos (CLI).
+    </p>
+    <p>
+      La idea es simple: hacer un sticker con sonido no debería exigir un editor de video ni subir tus fotos a un
+      servidor desconocido. Por eso todo se procesa en tu dispositivo.
+    </p>
+
+    <h2>Contacto</h2>
+    <p>
+      Escríbenos a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Para errores o propuestas técnicas,
+      también puedes abrir un issue en
+      <a href="https://github.com/SilverFeit/StikSound/issues" rel="noopener">GitHub</a>.
+    </p>
+
+    <h2>Empieza aquí</h2>
+    <ul>
+      <li><a href={url("tool")}>Crear un sticker con sonido</a></li>
+      <li><a href={url("tutorial")}>Guía paso a paso para WhatsApp</a></li>
+    </ul>
+  </div>
+</Base>

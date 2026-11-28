@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../data/pages";
+---
+<Base id="pricing">
+  <div class="prose">
+    <h1>Precios</h1>
+    <p>StikSound es gratis. No hay plan de pago, prueba limitada ni marca de agua.</p>
+    <ul>
+      <li><strong>Gratis.</strong> Crea todos los stickers con sonido que quieras.</li>
+      <li><strong>Sin registro.</strong> No hace falta cuenta ni correo.</li>
+      <li><strong>Procesamiento local.</strong> Tus archivos se procesan en tu dispositivo y no se suben.</li>
+    </ul>
+    <p><a class="cta" href={url("tool")}>Crear mi sticker con sonido</a></p>
+  </div>
+</Base>

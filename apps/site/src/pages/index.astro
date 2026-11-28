@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import hero from "../assets/hero.png";
+import { PAGES, SITE_URL, url } from "../data/pages";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "StikSound",
+    url: `${SITE_URL}/`,
+    description: PAGES.home.description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Android, Web",
+    inLanguage: "es",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+  }
+];
+---
+<Base id="home" jsonLd={jsonLd}>
+  <section class="hero">
+    <div>
+      <h1>Stickers con sonido para WhatsApp</h1>
+      <p class="lead">
+        Elige una imagen, un GIF o un video corto, añade un audio y descarga tu sticker con sonido de hasta 5 o
+        10 segundos. Es gratis, no pide registro y todo se procesa en tu dispositivo.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href={url("tool")}>Crear mi sticker con sonido</a>
+        <a href={url("tutorial")}>Ver la guía paso a paso</a>
+      </div>
+    </div>
+    <Image src={hero} alt="Sticker de una cara sonriente con un icono de altavoz y la etiqueta 10s" width={420} height={420} densities={[1, 2]} priority />
+  </section>
+
+  <div class="prose">
+    <h2>Crear stickers con sonido en tres pasos</h2>
+    <p>
+      StikSound junta una imagen cuadrada y un fragmento de audio en un solo archivo MP4 listo para WhatsApp. No
+      necesitas un editor de video ni instalar nada en el teléfono. El proceso es siempre el mismo:
+    </p>
+    <ol class="steps">
+      <li>
+        <strong>Elige el sticker.</strong> Sirve un PNG, JPG, WebP, un GIF animado o un video corto (MP4, MOV o
+        WebM). Si la imagen no es cuadrada, StikSound la recorta a 1:1 y tú mueves el encuadre.
+      </li>
+      <li>
+        <strong>Añade el audio.</strong> Elige un archivo de tu dispositivo y mueve la ventana de recorte hasta el
+        momento exacto que quieres que suene.
+      </li>
+      <li>
+        <strong>Expórtalo e impórtalo en WhatsApp.</strong> Guarda el MP4 en la galería y, en WhatsApp Beta para
+        Android, créalo desde el icono de stickers con Crear (+).
+      </li>
+    </ol>
+    <p>
+      Si es tu primera vez, la <a href={url("tutorial")}>guía para hacer stickers con sonido en WhatsApp</a> explica
+      cada paso, qué hacer si no ves la opción de sonido y por qué en algunos teléfonos
+      todavía no funciona.
+    </p>
+
+    <h2>Stickers con audio: qué archivos puedes usar</h2>
+    <p>
+      Para el sonido, la versión web acepta MP3, M4A, WAV, OGG y AAC, y también el audio de un video corto. El
+      archivo de origen puede pesar hasta 25 MB y durar hasta 3 minutos; tú eliges qué trozo se queda. Así puedes
+      usar una frase de una película, un efecto de sonido, una nota de voz que grabaste o el estribillo de una
+      canción que tengas guardada.
+    </p>
+    <p>
+      Para la imagen, un GIF animado se repite en bucle mientras suena el audio. Un video corto se recorta a 1:1 y a 5 o 10
+      segundos, y conserva su movimiento. La salida mide como máximo 512 × 512 píxeles y nunca se agranda una imagen pequeña de forma artificial.
+    </p>
+    <p>
+      Los sonidos de MyInstants también sirven: descarga primero el MP3 en tu navegador y elígelo con el botón de
+      audio. Pegar el enlace directamente solo funciona en la app de escritorio o en la extensión de Chrome.
+    </p>
+
+    <h2>Ponle sonido a tus stickers sin subir nada</h2>
+    <p>
+      Muchas herramientas en línea suben tu foto y tu audio a un servidor para procesarlos. StikSound no. En
+      StikSound, la decodificación de la imagen, el recorte del audio
+      y la codificación del video ocurren dentro de tu navegador. Tus archivos no salen de tu teléfono ni de tu
+      PC.
+    </p>
+    <p>
+      El código es abierto y cualquiera puede revisarlo. En la página de <a href={url("privacy")}>privacidad</a>
+      detallamos qué datos se tratan y cuáles no.
+    </p>
+
+    <h2>5 o 10 segundos: cómo elegir la duración</h2>
+    <p>
+      En la barra de audio hay un botón 5s | 10s. Por defecto está en 10 segundos, el máximo que ofrece
+      StikSound. Si el audio es más corto que el límite, StikSound lo usa entero; si es más largo, toma los
+      primeros segundos y te deja mover la ventana de recorte.
+    </p>
+
+    <h2>Sigue explorando</h2>
+  </div>
+  <ul class="card-links">
+    <li>
+      <a href={url("tool")}><strong>Crear un sticker</strong>La herramienta, con el selector de 5 y 10 segundos.</a>
+    </li>
+    <li>
+      <a href={url("tutorial")}><strong>Guía paso a paso</strong>Seis pasos y respuestas a los problemas más comunes.</a>
+    </li>
+    <li>
+      <a href={url("gallery")}><strong>Ejemplos</strong>Escucha stickers con sonido hechos con StikSound.</a>
+    </li>
+  </ul>
+</Base>

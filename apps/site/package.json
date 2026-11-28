@@ -1,0 +1,25 @@
+{
+  "name": "@stiksound/site",
+  "version": "1.2.0",
+  "license": "MIT OR Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-site.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@stiksound/core": "*",
+    "@stiksound/media-web": "*",
+    "@stiksound/ui": "*",
+    "astro": "^7.4.13",
+    "cookie": "^2.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

@@ -1,0 +1,31 @@
+---
+import type { Lang } from "../data/pages";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+{lang === "es" && (
+  <aside class="key-facts" aria-labelledby="key-facts-title">
+    <h2 id="key-facts-title">Antes de empezar</h2>
+    <dl>
+      <dt>Compatibilidad</dt>
+      <dd>
+        A día de hoy, subir el MP4 como sticker con sonido solo funciona directamente desde Android con WhatsApp
+        Beta, y no funciona en ningún otro dispositivo ni plataforma (no sirve en WhatsApp para PC Windows/macOS
+        —ni normal ni beta—, ni en WhatsApp Web, ni en iPhone / iOS).
+      </dd>
+      <dd>
+        La versión web funciona solo con audios ya descargados en tu dispositivo (MP3, WAV, M4A, OGG, AAC) o el
+        sonido de un video corto. Para usar enlaces de MyInstants toca instalar la
+        <a href="https://github.com/SilverFeit/StikSound/releases/latest" rel="noopener">app de escritorio (Windows/macOS) o la extensión de Chrome</a>.
+      </dd>
+      <dt>Privacidad</dt>
+      <dd>Procesamiento 100% local: tu imagen y tu audio se procesan en tu dispositivo y no se suben a ningún servidor.</dd>
+      <dt>Duración 5s | 10s</dt>
+      <dd>Con el botón 5s | 10s eliges cuánto dura el sonido del sticker como máximo. Por defecto, 10 segundos.</dd>
+    </dl>
+  </aside>
+)}

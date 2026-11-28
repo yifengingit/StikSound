@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL, url } from "../data/pages";
+---
+<Base id="terms">
+  <div class="prose">
+    <h1>Términos de uso</h1>
+    <p>Última actualización: 28 de noviembre de 2026.</p>
+
+    <h2>Qué es el servicio</h2>
+    <p>
+      StikSound es una herramienta gratuita que combina una imagen y un audio en un archivo de video en tu
+      dispositivo. Se ofrece tal cual, sin garantías de ningún tipo, y puede cambiar o dejar de estar disponible.
+    </p>
+
+    <h2>No somos WhatsApp ni Meta</h2>
+    <p>
+      StikSound no es un producto oficial de WhatsApp ni de Meta Platforms, Inc., y no está afiliado a ellas ni
+      patrocinado ni respaldado por ellas. WhatsApp es una marca registrada de WhatsApp LLC. Usamos el nombre solo para
+      describir con qué app son compatibles los archivos. Que un sticker con sonido funcione depende de WhatsApp y
+      de si ya activó la función en tu cuenta.
+    </p>
+
+    <h2>Tu contenido y tus derechos</h2>
+    <p>
+      Eres responsable de tener los derechos sobre las imágenes y los audios que uses. Los sonidos descargados de
+      MyInstants u otros sitios pertenecen a sus autores. No uses StikSound para crear contenido ilegal, que acose a
+      otras personas o que infrinja derechos de terceros.
+    </p>
+
+    <h2>Código abierto</h2>
+    <p>
+      El código de StikSound se publica bajo licencia MIT o Apache-2.0. Puedes revisarlo en
+      <a href="https://github.com/SilverFeit/StikSound" rel="noopener">GitHub</a>.
+    </p>
+
+    <h2>Privacidad y contacto</h2>
+    <p>
+      El tratamiento de datos se explica en la página de <a href={url("privacy")}>privacidad</a>. Para cualquier
+      duda, escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../data/pages";
+---
+<Base id="privacy">
+  <div class="prose">
+    <h1>Privacidad</h1>
+    <p>Última actualización: 28 de noviembre de 2026.</p>
+
+    <h2>Tus archivos no salen de tu dispositivo</h2>
+    <p>
+      Todo el procesamiento de StikSound ocurre en tu navegador. La imagen, el GIF, el video y el audio que eliges
+      se leen, se recortan y se codifican en tu teléfono o tu PC. No subimos tus archivos a ningún servidor, no
+      los guardamos y no podemos verlos.
+    </p>
+
+    <h2>Qué datos se tratan</h2>
+    <ul>
+      <li>
+        <strong>Alojamiento.</strong> El sitio se sirve desde Cloudflare Pages. Como cualquier servidor web,
+        Cloudflare recibe tu dirección IP y los datos técnicos de la petición (navegador, página pedida) para
+        entregar la página y protegerla de abusos. Consulta la
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">política de privacidad de Cloudflare</a>.
+      </li>
+      <li><strong>Cookies.</strong> No usamos cookies.</li>
+      <li><strong>Cuentas.</strong> No hay registro ni inicio de sesión.</li>
+    </ul>
+
+    <h2>Scripts y servicios de terceros</h2>
+    <p>
+      Este sitio no carga scripts de terceros: no hay analítica, publicidad, fuentes externas ni CDN de terceros.
+      Todo el código y las imágenes se sirven desde stiksound.app. Si esto cambia, lo listaremos aquí antes de
+      activarlo.
+    </p>
+
+    <h2>Enlaces externos</h2>
+    <p>
+      Algunas páginas enlazan a GitHub (código y descargas). Esos sitios tienen sus propias
+      políticas de privacidad.
+    </p>
+
+    <h2>Contacto</h2>
+    <p>Para cualquier pregunta sobre privacidad, escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+</Base>
