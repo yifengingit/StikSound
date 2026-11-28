@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import hero from "../../assets/hero.png";
+import { PAGES, absoluteUrl, url } from "../../data/pages";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "StikSound",
+    url: absoluteUrl(PAGES.homeEn.path),
+    description: PAGES.homeEn.description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Android, Web",
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+  }
+];
+---
+<Base id="homeEn" jsonLd={jsonLd}>
+  <section class="hero">
+    <div>
+      <h1>WhatsApp Stickers With Sound</h1>
+      <p class="lead">
+        Pick an image, a GIF or a short video, add a sound and download your sticker with up to 5 or 10 seconds of
+        audio. It is free, needs no sign-up, and everything is processed on your device.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href={url("tool")} hreflang="es">Make my sticker with sound</a>
+      </div>
+      <p class="note">
+        The tool page is in Spanish. Switch the tool to English from its ⋯ menu.
+      </p>
+    </div>
+    <Image src={hero} alt="Smiling face sticker with a speaker icon and a 10s label" width={420} height={420} densities={[1, 2]} priority />
+  </section>
+
+  <div class="prose">
+    <h2>Make stickers with sound in three steps</h2>
+    <p>
+      StikSound joins a square image and a clip of audio into one MP4 file ready for WhatsApp. You do not need a
+      video editor or an app on your phone. The process is always the same:
+    </p>
+    <ol class="steps">
+      <li>
+        <strong>Pick the sticker.</strong> A PNG, JPG, WebP, an animated GIF or a short video (MP4, MOV or WebM)
+        works. If the image is not square, StikSound crops it to 1:1 and you move the frame.
+      </li>
+      <li>
+        <strong>Add the sound.</strong> Choose an audio file from your device and slide the trim window to the
+        exact moment you want to play.
+      </li>
+      <li>
+        <strong>Export it and import it in WhatsApp.</strong> Save the MP4 to your gallery and, in WhatsApp Beta
+        for Android, create the sticker from the stickers icon with Create (+).
+      </li>
+    </ol>
+
+    <h2>Sticker sound files you can use</h2>
+    <p>
+      For the sound, the web version takes MP3, M4A, WAV, OGG and AAC, and also the audio of a short video. The
+      source file can be up to 25 MB and 3 minutes long; you choose which part stays. That means a movie line, a
+      sound effect, a voice note you recorded or the chorus of a song you have saved.
+    </p>
+    <p>
+      For the image, an animated GIF loops while the sound plays. A short video is cropped to 1:1 and to 5 or 10
+      seconds, and keeps its motion. The output is at most 512 × 512 pixels, and a small image is never upscaled
+      artificially.
+    </p>
+    <p>
+      MyInstants sounds work too: download the MP3 in your browser first and pick it with the audio button. Pasting
+      the link directly only works in the desktop app or the Chrome extension.
+    </p>
+
+    <h2>Add sound to your WhatsApp stickers without uploading anything</h2>
+    <p>
+      Many online tools upload your photo and your audio to a server to process them. StikSound does not. Image
+      decoding, audio trimming and video encoding all happen inside your browser. Your files never leave your phone
+      or your computer.
+    </p>
+    <p>
+      The code is open source and anyone can review it. The <a href={url("privacyEn")}>privacy page</a> lists what
+      data is handled and what is not.
+    </p>
+
+    <h2>5 or 10 seconds: choosing the length</h2>
+    <p>
+      The audio bar has a 5s | 10s button. It defaults to 10 seconds, the longest StikSound offers. If your sound is
+      shorter than the limit, StikSound uses all of it; if it is longer, it takes the first seconds and lets you move
+      the trim window.
+    </p>
+
+    <h2>How WhatsApp stickers with sound work today</h2>
+    <p>
+      A sticker with sound is a short square video that WhatsApp plays inside the chat. Right now only WhatsApp Beta
+      for Android lets you import one. Even as a beta tester, Meta turns the feature on gradually, account by
+      account. If you share the MP4 straight into a chat, WhatsApp sends it as a normal video, so always import it
+      from the stickers icon with Create (+). The Spanish
+      <a href={url("tutorial")} hreflang="es">step-by-step guide</a> covers the details.
+    </p>
+
+    <h2>Keep exploring</h2>
+  </div>
+  <ul class="card-links">
+    <li>
+      <a href={url("tool")} hreflang="es"><strong>Make a sticker</strong>The tool, with the 5 and 10 second switch.</a>
+    </li>
+    <li>
+      <a href={url("tutorial")} hreflang="es"><strong>Step-by-step guide</strong>Six steps and fixes for common problems (in Spanish).</a>
+    </li>
+    <li>
+      <a href={url("gallery")} hreflang="es"><strong>Examples</strong>Listen to stickers with sound made with StikSound.</a>
+    </li>
+  </ul>
+</Base>
+
+<style>
+  .note {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

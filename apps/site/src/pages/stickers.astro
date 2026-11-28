@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import { PAGES, absoluteUrl, url } from "../data/pages";
+import { SAMPLES } from "../data/samples.mjs";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: PAGES.gallery.title,
+    itemListElement: SAMPLES.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoObject",
+        name: s.name,
+        description: s.caption,
+        thumbnailUrl: absoluteUrl(`/samples/${s.slug}.webp`),
+        contentUrl: absoluteUrl(`/samples/${s.slug}.mp4`),
+        uploadDate: "2026-11-28",
+        duration: `PT${s.seconds}S`
+      }
+    }))
+  }
+];
+---
+<Base id="gallery" jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>Ejemplos de stickers con sonido</h1>
+    <p>
+      Estos stickers se hicieron para mostrar cómo queda el resultado: una imagen cuadrada y un sonido corto en un
+      MP4. Los dibujos y los sonidos son sintéticos, así que puedes descargarlos y probarlos en WhatsApp sin
+      problemas de derechos. Pulsa reproducir para escucharlos.
+    </p>
+  </div>
+  <ul class="gallery">
+    {SAMPLES.map((s) => (
+      <li>
+        <video controls preload="none" playsinline width="256" height="256" poster={`/samples/${s.slug}.webp`}>
+          <source src={`/samples/${s.slug}.mp4`} type="video/mp4" />
+        </video>
+        <h2>{s.name}</h2>
+        <p>{s.caption} {s.seconds} segundos.</p>
+        <a href={url("tool")}>Crear uno parecido</a>
+      </li>
+    ))}
+  </ul>
+  <div class="prose">
+    <h2>Haz el tuyo</h2>
+    <p>
+      Abre la <a href={url("tool")}>herramienta para crear stickers con sonido</a> con tu propia imagen y tu audio.
+      Si es tu primera vez, sigue la <a href={url("tutorial")}>guía paso a paso para WhatsApp</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .gallery {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .gallery li {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .gallery video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #000;
+  }
+
+  .gallery h2 {
+    font-size: 1.1rem;
+    margin: 10px 0 4px;
+  }
+
+  .gallery p {
+    margin: 0 0 8px;
+    color: var(--muted);
+  }
+</style>

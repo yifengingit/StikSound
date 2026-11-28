@@ -28,6 +28,7 @@ const pathOf = (file) => {
 };
 const builtPaths = new Set(htmlFiles.map(pathOf));
 const titles = new Map();
+const hreflangMap = new Map();
 const descriptions = new Map();
 
 for (const file of htmlFiles) {
@@ -53,6 +54,8 @@ for (const file of htmlFiles) {
   for (const [, src] of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) {
     if (!src.startsWith("/")) fail(`${where} third-party script ${src}`);
   }
+
+  hreflangMap.set(SITE + path, [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
 
   const noindex = html.includes('name="robots" content="noindex"');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -86,6 +89,16 @@ for (const file of htmlFiles) {
 for (const file of files.filter((f) => /\.(html|js)$/.test(f))) {
   const text = readFileSync(file, "utf8");
   if (text.includes("serviceWorker.register")) fail(`${relative(dist, file)} registers a service worker`);
+}
+
+for (const [page, links] of hreflangMap) {
+  if (!links.length) continue;
+  if (!links.some(([, href]) => href === page)) fail(`${page} hreflang set does not include itself`);
+  if (!links.some(([lang]) => lang === "x-default")) fail(`${page} hreflang lacks x-default`);
+  for (const [, href] of links) {
+    const back = hreflangMap.get(href);
+    if (!back?.some(([, h]) => h === page)) fail(`${page} → ${href} hreflang is not reciprocal`);
+  }
 }
 
 const island = readFileSync(new URL("../src/islands/StikSoundTool.tsx", import.meta.url), "utf8");

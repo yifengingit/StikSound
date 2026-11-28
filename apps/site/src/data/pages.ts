@@ -9,8 +9,6 @@ export interface PageMeta {
   path: PagePath;
   title: string;
   description: string;
-  /** Same page in the other language; drives hreflang and the language link. */
-  alt?: PageId;
   /** Kept out of the sitemap and marked noindex. */
   noindex?: boolean;
 }
@@ -73,6 +71,32 @@ export const PAGES = {
     title: "Precios — StikSound es gratis",
     description: "StikSound es gratis, no necesita registro y procesa todo en tu dispositivo."
   },
+  homeEn: {
+    lang: "en",
+    path: "/en/",
+    title: "WhatsApp Stickers With Sound — Make Yours Free",
+    description:
+      "Make WhatsApp stickers with sound in your browser: pick an image or GIF, add up to 10 seconds of audio and export it. Free, and nothing is uploaded."
+  },
+  privacyEn: {
+    lang: "en",
+    path: "/en/privacy/",
+    title: "Privacy — StikSound",
+    description:
+      "StikSound processes your images and audio in your browser. We do not upload your files and use no cookies or third-party scripts."
+  },
+  termsEn: {
+    lang: "en",
+    path: "/en/terms/",
+    title: "Terms of Use — StikSound",
+    description: "Terms of use for StikSound. StikSound is not an official WhatsApp or Meta product."
+  },
+  aboutEn: {
+    lang: "en",
+    path: "/en/about/",
+    title: "About StikSound and Contact",
+    description: "What StikSound is, which open-source project it builds on, and how to reach us."
+  },
   notFound: {
     lang: "es",
     path: "/404/",
@@ -83,6 +107,31 @@ export const PAGES = {
 } as const satisfies Record<string, PageMeta>;
 
 export type PageId = keyof typeof PAGES;
+
+/** Each pair is the same page in Spanish and English. Drives hreflang tags, sitemap alternates and the language link. */
+export const ALTERNATES: readonly (readonly [es: PageId, en: PageId])[] = [
+  ["home", "homeEn"],
+  ["privacy", "privacyEn"],
+  ["terms", "termsEn"],
+  ["about", "aboutEn"]
+];
+
+export function alternateOf(id: PageId): PageId | undefined {
+  const pair = ALTERNATES.find((p) => p.includes(id));
+  return pair && (pair[0] === id ? pair[1] : pair[0]);
+}
+
+/** hreflang links for a page: itself, its translation, and x-default pointing at the Spanish page. */
+export function hreflangs(id: PageId): { lang: string; href: string }[] {
+  const pair = ALTERNATES.find((p) => p.includes(id));
+  if (!pair) return [];
+  const [es, en] = pair;
+  return [
+    { lang: "es", href: absoluteUrl(PAGES[es].path) },
+    { lang: "en", href: absoluteUrl(PAGES[en].path) },
+    { lang: "x-default", href: absoluteUrl(PAGES[es].path) }
+  ];
+}
 
 export function url(id: PageId): string {
   return PAGES[id].path;

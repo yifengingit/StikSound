@@ -29,3 +29,25 @@ const { lang } = Astro.props;
     </dl>
   </aside>
 )}
+{lang === "en" && (
+  <aside class="key-facts" aria-labelledby="key-facts-title">
+    <h2 id="key-facts-title">Before you start</h2>
+    <dl>
+      <dt>Compatibility</dt>
+      <dd>
+        As of today, uploading the exported MP4 as a sound sticker only works directly on Android with WhatsApp
+        Beta, and does not work on any other device or platform (not on WhatsApp Desktop for Windows/macOS
+        —neither stable nor beta—, not on WhatsApp Web, and not on iPhone / iOS).
+      </dd>
+      <dd>
+        The web version works only with audio files already downloaded on your device (MP3, WAV, M4A, OGG, AAC) or
+        the audio track of a short video clip. To paste MyInstants URLs directly, install the
+        <a href="https://github.com/SilverFeit/StikSound/releases/latest" rel="noopener">Desktop app (Windows/macOS) or Chrome Extension</a>.
+      </dd>
+      <dt>Privacy</dt>
+      <dd>100% local processing: your image and audio are processed on your device and never uploaded to a server.</dd>
+      <dt>5s | 10s length</dt>
+      <dd>The 5s | 10s button sets the longest the sticker's sound can play. It defaults to 10 seconds.</dd>
+    </dl>
+  </aside>
+)}

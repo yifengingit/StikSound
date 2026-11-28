@@ -1,5 +1,5 @@
 ---
-import { PAGES, absoluteUrl, url, type PageId, type PageMeta } from "../data/pages";
+import { PAGES, absoluteUrl, alternateOf, hreflangs, url, type Lang, type PageId, type PageMeta } from "../data/pages";
 import KeyFacts from "../components/KeyFacts.astro";
 import "../styles/site.css";
 
@@ -10,22 +10,49 @@ interface Props {
 
 const { id, jsonLd = [] } = Astro.props;
 const page: PageMeta = PAGES[id];
-const alt: PageMeta | undefined = page.alt ? PAGES[page.alt] : undefined;
+const altId = alternateOf(id);
+const alt = altId ? PAGES[altId] : undefined;
 const canonical = absoluteUrl(page.path);
 const ogImage = absoluteUrl("/og.webp");
-const isEs = page.lang === "es";
-const esPath = isEs ? page.path : alt?.path;
-const nav: { id: PageId; es: string; en: string }[] = [
-  { id: "tool", es: "Crear sticker", en: "Create" },
-  { id: "tutorial", es: "Cómo se hace", en: "How to" },
-  { id: "gallery", es: "Ejemplos", en: "Examples" }
-];
-const footer: { id: PageId; label: string }[] = [
-  { id: "privacy", label: "Privacidad" },
-  { id: "terms", label: "Términos" },
-  { id: "about", label: "Acerca de y contacto" },
-  { id: "pricing", label: "Precios" }
-];
+
+type Link = { id: PageId; label: string };
+const UI: Record<Lang, { home: PageId; navLabel: string; nav: Link[]; footer: Link[]; disclaimer: string; langName: string; ogLocale: string }> = {
+  es: {
+    home: "home",
+    navLabel: "Principal",
+    nav: [
+      { id: "tool", label: "Crear sticker" },
+      { id: "tutorial", label: "Cómo se hace" },
+      { id: "gallery", label: "Ejemplos" }
+    ],
+    footer: [
+      { id: "privacy", label: "Privacidad" },
+      { id: "terms", label: "Términos" },
+      { id: "about", label: "Acerca de y contacto" },
+      { id: "pricing", label: "Precios" }
+    ],
+    disclaimer: "StikSound no es un producto oficial de WhatsApp ni de Meta. Código abierto bajo licencia MIT o Apache-2.0.",
+    langName: "Español",
+    ogLocale: "es_ES"
+  },
+  en: {
+    home: "homeEn",
+    navLabel: "Main",
+    nav: [
+      { id: "tool", label: "Make a sticker (Spanish page)" },
+      { id: "gallery", label: "Examples" }
+    ],
+    footer: [
+      { id: "privacyEn", label: "Privacy" },
+      { id: "termsEn", label: "Terms" },
+      { id: "aboutEn", label: "About and contact" }
+    ],
+    disclaimer: "StikSound is not an official WhatsApp or Meta product. Open source under the MIT or Apache-2.0 license.",
+    langName: "English",
+    ogLocale: "en_US"
+  }
+};
+const ui = UI[page.lang];
 ---
 <!doctype html>
 <html lang={page.lang}>
@@ -35,12 +62,11 @@ const footer: { id: PageId; label: string }[] = [
     <title>{page.title}</title>
     <meta name="description" content={page.description} />
     {page.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {alt && <link rel="alternate" hreflang={page.lang} href={canonical} />}
-    {alt && <link rel="alternate" hreflang={alt.lang} href={absoluteUrl(alt.path)} />}
-    {alt && esPath && <link rel="alternate" hreflang="x-default" href={absoluteUrl(esPath)} />}
+    {hreflangs(id).map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="StikSound" />
-    <meta property="og:locale" content={isEs ? "es_ES" : "en_US"} />
+    <meta property="og:locale" content={ui.ogLocale} />
+    {alt && <meta property="og:locale:alternate" content={UI[alt.lang].ogLocale} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={page.title} />
     <meta property="og:description" content={page.description} />
@@ -58,10 +84,10 @@ const footer: { id: PageId; label: string }[] = [
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={url("home")}>StikSound</a>
-      <nav aria-label={isEs ? "Principal" : "Main"}>
-        {nav.map((item) => <a href={url(item.id)}>{isEs ? item.es : item.en}</a>)}
-        {alt && <a href={alt.path} hreflang={alt.lang} lang={alt.lang}>{alt.lang === "en" ? "English" : "Español"}</a>}
+      <a class="brand" href={url(ui.home)}>StikSound</a>
+      <nav aria-label={ui.navLabel}>
+        {ui.nav.map((item) => <a href={url(item.id)} hreflang={PAGES[item.id].lang === page.lang ? undefined : PAGES[item.id].lang}>{item.label}</a>)}
+        {alt && <a href={alt.path} hreflang={alt.lang} lang={alt.lang}>{UI[alt.lang].langName}</a>}
       </nav>
     </header>
     <main>
@@ -70,9 +96,9 @@ const footer: { id: PageId; label: string }[] = [
     </main>
     <footer class="site-footer">
       <nav aria-label="Legal">
-        {footer.map((item) => <a href={url(item.id)}>{item.label}</a>)}
+        {ui.footer.map((item) => <a href={url(item.id)}>{item.label}</a>)}
       </nav>
-      <p>StikSound no es un producto oficial de WhatsApp ni de Meta. Código abierto bajo licencia MIT o Apache-2.0.</p>
+      <p>{ui.disclaimer}</p>
     </footer>
   </body>
 </html>
