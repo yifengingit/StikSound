@@ -1,0 +1,23 @@
+/* packages/ui/src/styles.css styles a full-screen app: it locks html/body scrolling and text selection.
+   On a content page the tool is one section, so the document must scroll and its text stay selectable.
+   :root raises specificity above the package's bare html/body selectors regardless of stylesheet order. */
+:root,
+:root body {
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+:root body {
+  font-size: 17px;
+}
+
+.tool-frame .stik-shell {
+  height: min(calc(100dvh - 24px), 860px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}

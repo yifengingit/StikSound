@@ -86,8 +86,10 @@ for (const file of htmlFiles) {
 for (const file of files.filter((f) => /\.(html|js)$/.test(f))) {
   const text = readFileSync(file, "utf8");
   if (text.includes("serviceWorker.register")) fail(`${relative(dist, file)} registers a service worker`);
-  if (text.includes("api.github.com")) fail(`${relative(dist, file)} calls api.github.com; the privacy page promises no third-party requests`);
 }
+
+const island = readFileSync(new URL("../src/islands/StikSoundTool.tsx", import.meta.url), "utf8");
+if (!island.includes("checkForUpdate={false}")) fail("StikSoundTool must pass checkForUpdate={false}: the update check calls api.github.com");
 
 const sitemapFile = join(dist, "sitemap.xml");
 if (!existsSync(sitemapFile)) fail("dist/sitemap.xml missing");

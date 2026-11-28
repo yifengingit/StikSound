@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import StikSoundTool from "../islands/StikSoundTool";
+import { PAGES, absoluteUrl, url } from "../data/pages";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "StikSound",
+    url: absoluteUrl(PAGES.tool.path),
+    description: PAGES.tool.description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Android, Web",
+    browserRequirements: "Requiere un navegador moderno con JavaScript",
+    inLanguage: "es",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+  }
+];
+---
+<Base id="tool" jsonLd={jsonLd}>
+  <h1>Crear stickers con sonido para WhatsApp</h1>
+  <p class="tool-intro">Elige tu imagen y tu audio aquí abajo. Todo se procesa en tu dispositivo.</p>
+  <div class="tool-frame">
+    <StikSoundTool client:only="react" locale="es" />
+    <noscript><p>La herramienta necesita JavaScript activado en el navegador.</p></noscript>
+  </div>
+
+  <div class="prose">
+    <h2>Cómo usar la herramienta</h2>
+    <ol class="steps">
+      <li>
+        <strong>Elige el sticker.</strong> Toca la zona central y elige una foto, un GIF o un video corto. En el PC
+        también puedes arrastrar el archivo o pegarlo con Ctrl + V.
+      </li>
+      <li>
+        <strong>Encuadra.</strong> Si la imagen no es cuadrada, StikSound la recorta a 1:1. En el móvil, arrástrala
+        para elegir qué parte queda dentro; en el PC, mueve el cursor sobre ella sin hacer clic.
+      </li>
+      <li>
+        <strong>Elige el audio.</strong> Pulsa el botón de audio y elige un MP3, M4A, WAV, OGG o AAC de tu dispositivo.
+      </li>
+      <li>
+        <strong>Elige la duración.</strong> El botón 5s | 10s fija cuánto dura el sonido como máximo. Viene en 10
+        segundos.
+      </li>
+      <li>
+        <strong>Recorta el sonido.</strong> Mueve la ventana sobre la onda hasta el fragmento que quieres y pulsa
+        reproducir para escucharlo.
+      </li>
+      <li>
+        <strong>Exporta.</strong> Pulsa el botón verde. En el móvil se abre el menú de compartir: elige Guardar
+        video o Guardar en Archivos. En el PC se descarga el MP4.
+      </li>
+    </ol>
+
+    <h2>Qué hacer con el MP4</h2>
+    <p>
+      El archivo que descargas es un video MP4 cuadrado de hasta 512 × 512 píxeles. Si lo compartes directamente en
+      un chat, WhatsApp lo envía como un video normal. Para convertirlo en sticker con sonido hay que importarlo
+      desde el creador de stickers de WhatsApp en Android Beta: abre un chat, toca el icono de stickers, pulsa
+      Crear (+) y elige el video de la galería.
+    </p>
+    <p>
+      La <a href={url("tutorial")}>guía para hacer stickers con sonido en WhatsApp</a> explica este paso en detalle,
+      qué hacer si no ves la opción de crear desde video y por qué de momento no funciona en iPhone ni en el PC.
+    </p>
+
+    <h2>Formatos que acepta</h2>
+    <ul>
+      <li><strong>Imagen:</strong> PNG, JPG, WebP y GIF animado. Un GIF se repite en bucle mientras suena el audio.</li>
+      <li><strong>Video corto:</strong> MP4, MOV y WebM.</li>
+      <li><strong>Audio:</strong> MP3, M4A, WAV, OGG y AAC, de hasta 25 MB y 3 minutos.</li>
+    </ul>
+    <p>
+      ¿Quieres ideas antes de empezar? Mira los <a href={url("gallery")}>ejemplos de stickers con sonido</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .tool-intro {
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  .tool-frame {
+    min-height: min(calc(100dvh - 24px), 860px);
+  }
+</style>

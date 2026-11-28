@@ -1,0 +1,173 @@
+---
+import Base from "../layouts/Base.astro";
+import { PAGES, absoluteUrl, url } from "../data/pages";
+
+const toolHref = url("tool");
+
+const steps = [
+  {
+    name: "Prepara la imagen y el audio",
+    text: "Ten a mano una foto, un GIF o un video corto y el audio que quieres que suene. El audio tiene que estar descargado en el teléfono: MP3, M4A, WAV, OGG o AAC."
+  },
+  {
+    name: "Crea el sticker en StikSound",
+    html: `Abre la <a href="${toolHref}">herramienta para crear stickers con sonido</a>, elige la imagen y el audio, deja el botón 5s | 10s en 10 segundos y recorta el fragmento que quieres.`,
+    text: "Abre la herramienta para crear stickers con sonido, elige la imagen y el audio, deja el botón 5s | 10s en 10 segundos y recorta el fragmento que quieres."
+  },
+  {
+    name: "Guarda el MP4 en la galería",
+    text: "Pulsa el botón verde para exportar. En Android, guarda el video en la galería. Si lo hiciste en otro dispositivo, pasa el MP4 al teléfono Android."
+  },
+  {
+    name: "Instala o actualiza WhatsApp Beta",
+    text: "En Google Play, abre la ficha de WhatsApp, únete al programa beta si hay plazas y actualiza la app. Hoy, el sticker con sonido solo se importa en Android con WhatsApp Beta."
+  },
+  {
+    name: "Importa el video desde el creador de stickers",
+    text: "Abre un chat, toca el icono de stickers, pulsa Crear (+) y elige el MP4 de la galería. No lo compartas directamente en el chat: así se envía como un video normal."
+  },
+  {
+    name: "Envíalo y guárdalo",
+    text: "Envía el sticker. Para tenerlo siempre a mano, mantén pulsado el sticker en el chat y añádelo a favoritos."
+  }
+];
+
+const faq = [
+  {
+    q: "¿StikSound es gratis?",
+    a: "Sí. No tiene plan de pago, no pide registro y no añade marca de agua."
+  },
+  {
+    q: "¿Se suben mis fotos o mis audios a algún servidor?",
+    a: "No. La imagen, el audio y el video final se procesan en tu navegador y no salen de tu dispositivo."
+  },
+  {
+    q: "¿Por qué mi sticker llega como un video normal?",
+    a: "Porque se compartió directamente en el chat. Para que sea un sticker hay que importarlo desde el icono de stickers, con Crear (+), en WhatsApp Beta para Android."
+  },
+  {
+    q: "¿Cuánto puede durar el sonido?",
+    a: "Como máximo 5 o 10 segundos, según el botón 5s | 10s. Por defecto, 10 segundos."
+  },
+  {
+    q: "¿Puedo usar sonidos de MyInstants?",
+    a: "Sí. En la web, descarga primero el MP3 desde MyInstants y elígelo con el botón de audio. Pegar el enlace directamente solo funciona en la app de escritorio o en la extensión de Chrome."
+  },
+  {
+    q: "¿Funciona en iPhone?",
+    a: "La herramienta sí: puedes crear el MP4 en Safari. Lo que todavía no existe es la opción de WhatsApp para importarlo como sticker con sonido en iPhone, así que hay que pasarlo a un Android con WhatsApp Beta."
+  }
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: PAGES.tutorial.title,
+    description: PAGES.tutorial.description,
+    inLanguage: "es",
+    totalTime: "PT5M",
+    tool: [{ "@type": "HowToTool", name: "StikSound" }, { "@type": "HowToTool", name: "WhatsApp Beta para Android" }],
+    step: steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+      url: `${absoluteUrl(PAGES.tutorial.path)}#paso-${i + 1}`
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  }
+];
+---
+<Base id="tutorial" jsonLd={jsonLd}>
+  <div class="prose">
+    <h1>Cómo hacer stickers con sonido en WhatsApp</h1>
+    <p class="lead">
+      Un sticker con sonido es un video corto y cuadrado que WhatsApp reproduce dentro del chat. Se hace en dos
+      partes: primero creas el MP4 con la imagen y el audio, y después lo importas en WhatsApp. Esta guía cubre las
+      dos y los tres problemas que más gente encuentra.
+    </p>
+    <p><a class="cta" href={toolHref}>Abrir la herramienta</a></p>
+
+    <h2>Paso a paso</h2>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li id={`paso-${i + 1}`}>
+          <strong>{s.name}.</strong> {"html" in s ? <Fragment set:html={s.html} /> : s.text}
+        </li>
+      ))}
+    </ol>
+
+    <h2>Cómo controlar el límite de 10 segundos</h2>
+    <p>
+      StikSound nunca exporta más de 10 segundos de sonido. El botón 5s | 10s de la barra de audio fija el máximo y
+      viene en 10. Si el audio dura menos, se usa entero; si dura más, la herramienta selecciona los primeros
+      segundos y te deja mover esa ventana sobre la onda para elegir el trozo exacto. La ventana nunca puede pasar
+      del máximo elegido, así que no hace falta cortar el archivo antes.
+    </p>
+    <p>
+      Un fragmento más corto, de 5 segundos, suele entenderse mejor en un chat: la frase o el efecto que buscas
+      debería empezar en el primer segundo. Si WhatsApp importa el video sin sonido, el motivo no es la duración:
+      tu cuenta aún no tiene la función activada (lo explicamos en la siguiente sección).
+    </p>
+
+    <h2>No encuentro la opción de sonido en Android: qué hacer</h2>
+    <p>
+      Que aparezca la opción no depende del archivo, sino de WhatsApp. Comprueba esto, en orden:
+    </p>
+    <ol class="steps">
+      <li>
+        <strong>¿Usas WhatsApp Beta?</strong> En Google Play, en la ficha de WhatsApp, debe decir que eres
+        probador beta. Si el programa está lleno, no hay otra forma oficial de entrar; vuelve a intentarlo más
+        adelante.
+      </li>
+      <li>
+        <strong>¿Está actualizada?</strong> Instala la última versión beta desde Google Play. Las versiones
+        antiguas no tienen la opción.
+      </li>
+      <li>
+        <strong>¿Importas desde el sitio correcto?</strong> El video se elige desde el icono de stickers, con Crear
+        (+). Compartirlo desde la galería o pegarlo en el chat lo envía como video.
+      </li>
+      <li>
+        <strong>¿Tu cuenta ya la tiene?</strong> Incluso siendo beta tester, Meta activa la función de forma gradual
+        desde sus servidores, cuenta por cuenta. Si tu cuenta aún no la tiene, WhatsApp importará el video sin
+        sonido o no te dejará crear el sticker desde video. Eso no se puede forzar desde el teléfono; toca esperar.
+      </li>
+    </ol>
+    <p>
+      Evita las versiones modificadas de WhatsApp que prometen activar la función: WhatsApp puede suspender las
+      cuentas que usan apps no oficiales.
+    </p>
+
+    <h2>Por qué no se puede hacer en iPhone ni en el PC</h2>
+    <p>
+      A día de hoy, WhatsApp solo deja importar un video como sticker con sonido en Android con WhatsApp Beta. En
+      WhatsApp para iPhone, en WhatsApp para Windows y macOS (normal o beta) y en WhatsApp Web esa opción no existe,
+      y WhatsApp no ofrece una API pública para crear stickers con audio. Ninguna herramienta externa puede añadirla.
+    </p>
+    <p>
+      Lo que sí puedes hacer es crear el MP4 en el iPhone o en el PC con
+      <a href={toolHref}>StikSound</a> y pasarlo a un teléfono Android con WhatsApp Beta para importarlo allí. Si
+      lo envías por WhatsApp, mándalo como documento para que no se recomprima.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    {faq.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+
+    <p><a class="cta" href={toolHref}>Crear mi sticker con sonido</a></p>
+  </div>
+</Base>
